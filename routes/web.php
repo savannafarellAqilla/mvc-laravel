@@ -38,7 +38,6 @@ termasuk kategori <b>$kategori</b> berhasil dikirim!";
 });
 
 // routes/web.php
-
 Route::get('/produk/edit', function () {
  return view('edit-produk');
 });
@@ -66,3 +65,31 @@ Route::patch('/produk/update-harga', function (Request $request) {
  return "Harga produk berhasil diperbarui menjadi <b>Rp$hargaBaru</b>
 (tanpa mengubah data lain).";
 });
+
+Route::get('/profil/{savanna}', function ($savanna) {
+ return "Halo, ini adalah profil milik: <b>$savanna</b>";
+});
+
+Route::get('/produk/{kategori}/{id}', function ($kategori, $id) {
+ return "Kategori: <b>$kategori</b> <br> ID Produk: <b>$id</b>";
+});
+
+Route::get('/profil/{savanna}', function ($savanna) {
+ return view('profil', ['savanna' => $savanna]);
+});
+
+//ini adalah tugass
+// route tugas
+Route::get('/', function () {
+    return view('ticket');
+});
+
+// route untuk tiket wisata
+Route::get('/ticket-beli/{tempat}/{harga}', function ($tempat, $harga) {
+    return view('ticket-beli', [
+        'tempat' => $tempat,
+        'harga' => $harga
+    ]);
+});
+
+
